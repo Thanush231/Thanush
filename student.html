@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Form</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #e0e0e0, #f8f8f8);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 50px;
+    }
+
+    .form-box {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      width: 300px;
+    }
+
+    .form-box label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    .form-box input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .form-box button {
+      background-color: #6a1b9a;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #outputContainer {
+      margin-top: 20px;
+      width: 300px;
+    }
+
+    .studentList {
+      background-color: blue;
+      color: yellow;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .studentList h1 {
+      margin: 5px 0;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="form-box">
+      <label for="username">Username:</label>
+      <input type="text" id="username" placeholder="Enter your name">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email">
+
+      <label for="USN">USN:</label>
+      <input type="text" id="USN" placeholder="Enter your USN">
+
+      <button onclick="printToConsole()">Submit</button>
+    </div>
+
+    <div id="outputContainer"></div>
+  </div>
+<body>
+    
+<script>
+  function printToConsole() {
+    var username = document.getElementById("username").value;
+    var email = document.getElementById("email").value;
+    var usn = document.getElementById("USN").value;
+
+    var userData = {
+      Username: username,
+      Email: email,
+      USN: usn
+    };
+
+    console.log(userData);
+
+    let outputContainer = document.getElementById("outputContainer");
+
+    let studentListNode = document.createElement("div");
+    studentListNode.setAttribute("class", "studentList");
+
+    let nameNode = document.createElement("h1");
+    nameNode.innerText = "Username: " + userData.Username;
+
+    let emailNode = document.createElement("h1");
+    emailNode.innerText = "Email: " + userData.Email;
+
+    let usnNode = document.createElement("h1");
+    usnNode.innerText = "USN: " + userData.USN;
+
+    studentListNode.appendChild(nameNode);
+    studentListNode.appendChild(emailNode);
+    studentListNode.appendChild(usnNode);
+
+    outputContainer.appendChild(studentListNode);
+  }
+</script>
+ 
+</body>
+</html>

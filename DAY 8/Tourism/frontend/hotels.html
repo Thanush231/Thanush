@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hotels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Hotels & Stays</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="hotels.html">Hotels</a>
+    <a href="events.html">Events</a>
+    <a href="booking.html">Booking</a>
+  </nav>
+</header>
+<div class="container" id="hotels"></div>
+
+<script>
+fetch("http://localhost:3000/hotels")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("hotels");
+    data.forEach(hotel => {
+      container.innerHTML += `
+        <div class="card">
+          <h3>${hotel.name}</h3>
+          <p>Location: ${hotel.location}</p>
+          <p>Price: ₹${hotel.price} per night</p>
+          <p>Rating: ${hotel.rating}</p>
+          <a href="booking.html"><button>Book Now</button></a>
+        </div>
+      `;
+    });
+  });
+</script>
+</body>
+</html>

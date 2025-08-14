@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Booking / Registration</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="hotels.html">Hotels</a>
+    <a href="events.html">Events</a>
+    <a href="booking.html">Booking</a>
+  </nav>
+</header>
+<div class="container">
+  <form id="bookingForm">
+    <label>Name:</label>
+    <input type="text" name="name" required>
+    <label>Email:</label>
+    <input type="email" name="email" required>
+    <label>Type:</label>
+    <select name="type" required>
+      <option value="">Select</option>
+      <option value="Hotel">Hotel</option>
+      <option value="Event">Event</option>
+      <option value="Destination">Destination</option>
+    </select>
+    <label>Details:</label>
+    <input type="text" name="details" required>
+    <button type="submit">Submit</button>
+  </form>
+  <p id="msg"></p>
+</div>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const formData = Object.fromEntries(new FormData(e.target).entries());
+  
+  fetch("http://localhost:3000/booking", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(formData)
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("msg").textContent = data.message;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head></head>
+<title>Booking Confirmation</title>
+<link rel="stylesheet" href="travel.css">
+</head>
+<body>
+
+<header>
+    <h1>Booking Confirmed!</h1>
+</header>
+
+<section class="search-section" id="confirmation">
+   <center><h3>Thank you for booking with Dream Travel!</h3></center>
+    <p id="details"></p>
+<center>    <a href="index.html"><button>Back to Home</button></a></center>
+</section>
+
+<script>
+    const booking = JSON.parse(localStorage.getItem("booking"));
+        document.getElementById("details").innerHTML = `
+       <br><br>   <center>  <strong>Package:</strong> <center>${booking.package} <br>
+            <strong>Name:</strong> ${booking.name} <br>
+            <strong>Email:</strong> ${booking.email} <br>
+            <strong>Date:</strong> ${booking.date} <br>
+            <strong>Passengers:</strong> ${booking.passengers}
+        `;
+</script>
+
+</body>
+</html>

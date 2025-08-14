@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Destinations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Destinations</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="hotels.html">Hotels</a>
+    <a href="events.html">Events</a>
+    <a href="booking.html">Booking</a>
+  </nav>
+</header>
+<div class="container" id="destinations"></div>
+
+<script>
+fetch("http://localhost:3000/destinations")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("destinations");
+    data.forEach(dest => {
+      container.innerHTML += `
+        <div class="card">
+          <img src="${dest.image}" alt="${dest.name}">
+          <h3>${dest.name}</h3>
+          <p>${dest.description}</p>
+        </div>
+      `;
+    });
+  });
+</script>
+</body>
+</html>

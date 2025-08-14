@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Booking Page</title>
+<link rel="stylesheet" href="travel.css">
+</head>
+<body>
+
+<header>
+    <h1>Dream Travel</h1>
+</header>
+
+<section class="search-section">
+    <h3 id="packageName">Booking</h3>
+    <form id="bookingForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="date" id="date" required>
+        <input type="number" id="passengers" placeholder="Passengers" min="1" required>
+        <button type="submit">Confirm Booking</button>
+    </form>
+</section>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const pkg = params.get("package");
+    document.getElementById("packageName").innerText = `Booking: ${pkg}`;
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        localStorage.setItem("booking", JSON.stringify({
+            package: pkg,
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            date: document.getElementById("date").value,
+            passengers: document.getElementById("passengers").value
+        }));
+
+        window.location.href = "confirm.html";
+    });
+</script>
+
+</body>
+</html>

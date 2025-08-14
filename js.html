@@ -1,0 +1,55 @@
+
+         <html>
+            <head>
+
+            <script>
+    
+       function greet()
+       {
+        var student={
+            name:"Thanush",
+            age:19,
+            marks:98,
+            interests:["reading","singing"]
+        }
+        console.log(student)
+        var cars=['benz','ferrari','maruti']
+        var search=document.getElementById('search').value
+        console.log("User searched:"+search)
+        
+        var result=cars.filter((car)=>{
+            return car==search
+        })
+        console.log("Filter result"+result)
+        var result=cars.map((car)=>{
+            return car==search
+        })
+console.log("Map result"+result)
+        
+        cars.forEach((car)=>{
+            if(car==search){
+            console.log(car)
+            var carTag=document.createElement('h1')
+            carTag.setAttribute("id",car)
+            carTag.innerHTML=car;
+            document.body.appendChild(carTag);
+        }
+            else{
+                console.log("Not Found")
+            }
+            
+            
+            
+        })
+    }
+            
+       
+
+    </script>
+</head>
+<body>
+    <input type="text" id="search" placeholder="search for a car">
+    <button onclick="greet()">search</button>
+
+</body>
+</html>
